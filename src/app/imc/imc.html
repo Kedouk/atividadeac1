@@ -1,0 +1,64 @@
+<div class="container mt-4">
+  <div class="card shadow-sm">
+
+    <div class="card-header bg-primary text-white">
+      <h5 class="mb-0">Calculadora de IMC</h5>
+    </div>
+
+    <div class="card-body">
+
+      <div class="row">
+
+        <div class="col-md-6 mb-3">
+          <label class="form-label">Peso (kg)</label>
+          <input
+            type="number"
+            class="form-control"
+            [(ngModel)]="peso"
+            placeholder="Ex: 75">
+        </div>
+
+        <div class="col-md-6 mb-3">
+          <label class="form-label">Altura (m)</label>
+          <input
+            type="number"
+            class="form-control"
+            [(ngModel)]="altura"
+            placeholder="Ex: 1.75">
+        </div>
+
+      </div>
+
+      <button
+        class="btn btn-primary w-100"
+        (click)="calcularIMC()">
+        Calcular IMC
+      </button>
+
+      <div
+        class="alert mt-4"
+        *ngIf="calculado"
+        [ngClass]="{
+          'alert-success': imc < 25,
+          'alert-warning': imc >= 25 && imc < 30,
+          'alert-danger': imc >= 30
+        }">
+
+        <h5 class="alert-heading">Resultado do IMC</h5>
+        <hr>
+
+        <p class="mb-1">
+          <strong>Seu IMC:</strong> {{ imc | number:'1.0-2' }}
+        </p>
+
+        <p class="mb-0">
+          <strong>Classificação:</strong>
+          <span class="fw-bold">{{ classificacao }}</span>
+        </p>
+
+      </div>
+
+    </div>
+
+  </div>
+</div>

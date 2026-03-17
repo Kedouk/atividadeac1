@@ -1,0 +1,68 @@
+<div class="container mt-4">
+  <div class="card shadow-sm">
+    <div class="card-header bg-primary text-white">
+      <h5 class="mb-0">Cálculo de Média</h5>
+    </div>
+
+    <div class="card-body">
+
+      <div class="mb-3">
+        <label class="form-label">Nota AC1</label>
+        <input
+          type="number"
+          class="form-control"
+          [(ngModel)]="ac1"
+          placeholder="Digite a nota AC1">
+      </div>
+
+      <div class="mb-3">
+        <label class="form-label">Nota AC2</label>
+        <input
+          type="number"
+          class="form-control"
+          [(ngModel)]="ac2"
+          placeholder="Digite a nota AC2">
+      </div>
+
+      <div class="mb-3">
+        <label class="form-label">Nota AG</label>
+        <input
+          type="number"
+          class="form-control"
+          [(ngModel)]="ag"
+          placeholder="Digite a nota AG">
+      </div>
+
+      <div class="mb-3">
+        <label class="form-label">Nota AF</label>
+        <input
+          type="number"
+          class="form-control"
+          [(ngModel)]="af"
+          placeholder="Digite a nota AF">
+      </div>
+
+      <button
+        class="btn btn-primary w-100"
+        (click)="calcularMedia()">
+        Calcular Média
+      </button>
+
+      <div class="alert mt-4"
+           *ngIf="mediaCalculada"
+           [ngClass]="{
+             'alert-success': status === 'Aprovado',
+             'alert-danger': status === 'Reprovado'
+           }">
+
+        <p class="mb-1"><strong>Média Final:</strong> {{ media }}</p>
+
+        <p class="mb-0">
+          <strong>Status:</strong> {{ status }}
+        </p>
+
+      </div>
+
+    </div>
+  </div>
+</div>
